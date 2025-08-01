@@ -1,9 +1,23 @@
+"use client";
+
 import Image from "next/image";
+import { signIn, signOut, useSession } from "next-auth/react";
 
 export default function Home() {
+  const { data: session } = useSession();
+  console.log("🚀 ~ Home ~ session:", session);
+
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+        {session ? (
+          <>
+            <p>Signed in as: {session.user?.email}</p>
+            <button onClick={() => signOut()}>Sign out</button>
+          </>
+        ) : (
+          <button onClick={() => signIn("github")}>Sign in with GitHub</button>
+        )}
         <Image
           className="dark:invert"
           src="/next.svg"
